@@ -1,0 +1,28 @@
+{% extends 'layout.html' %}
+
+{% block title %}
+    Inicio | Cursos
+{% endblock %}
+
+{% block content %}
+    <div class="product-section py-5">
+        <div class="container">
+            <div class="row g-4">
+                <div class="col-md-4">
+                    <div class="p-4 border rounded h-100">
+                        <h3>Consultar catálogo</h3>
+                        <p class="mb-3">Explora los cursos activos, su docente, horario y cupos disponibles.</p>
+                        <a href="{{ url_for('cursos') }}" class="btn btn-sm btn-dark">Ir a cursos</a>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="p-4 border rounded h-100">
+                        <h3>Realizar inscripción</h3>
+                        <p class="mb-3">Envía una solicitud de inscripción a la cola distribuida de cursos.</p>
+                        <a href="{{ url_for('insertar_inscripcion') }}" class="btn btn-sm btn-dark">Agregar inscripción</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+{% endblock %}

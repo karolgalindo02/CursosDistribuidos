@@ -16,4 +16,5 @@ CREATE TABLE inscripciones (
 INSERT INTO cursos (nombre, docente, horario, cupos_disponibles) VALUES
 ('Arquitectura Cloud', 'Ing.Carlos Mendez', 'Martes 18:00 - 21:00', 3),
 ('Analitica de Datos', 'Ing. Laura Gomez', 'Jueves 18:00 - 21:00', 2),
-('Seguridad Informatica', 'Ing. Andres Rojas', 'Sabado 08:00 - 11:00', 0);
+('Seguridad Informatica', 'Ing. Andres Rojas', 'Sabado 08:00 - 11:00', 0),
+('Estandares de Desarrollo Web', 'Ing. Marcela Torres', 'Lunes 13:00 - 15:00', 4);

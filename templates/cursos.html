@@ -1,0 +1,57 @@
+{% extends 'layout.html' %}
+
+{% block title %}
+    Cursos
+{% endblock %}
+
+{% block content %}
+    <div class="product-section py-5">
+        <div class="container">
+            <div class="d-flex justify-content-between align-items-center mb-4">
+                <div>
+                    <h2 class="section-title mb-1">Cursos disponibles</h2>
+                    <p class="mb-0">Consulta horarios, docentes y cupos disponibles en tiempo real.</p>
+                </div>
+                <a class="btn btn-primary" href="{{ url_for('insertar_inscripcion') }}">Nueva inscripción</a>
+            </div>
+
+            {% with messages = get_flashed_messages(with_categories=true) %}
+                {% if messages %}
+                    {% for category, message in messages %}
+                        <div class="alert alert-{{ category }}" role="alert">
+                            {{ message }}
+                        </div>
+                    {% endfor %}
+                {% endif %}
+            {% endwith %}
+
+            <div class="row g-4">
+                {% for curso in cursos %}
+                    <div class="col-md-6 col-lg-4">
+                        <div class="p-4 border rounded h-100 d-flex flex-column justify-content-between">
+                            <div>
+                                <h3>{{ curso.nombre }}</h3>
+                                <p class="mb-1"><strong>Docente:</strong> {{ curso.docente }}</p>
+                                <p class="mb-1"><strong>Horario:</strong> {{ curso.horario }}</p>
+                                <p class="mb-3"><strong>Cupos disponibles:</strong> {{ curso.cupos_disponibles }}</p>
+                            </div>
+                            <div>
+                                {% if curso.cupos_disponibles > 0 %}
+                                    <a class="btn btn-sm btn-dark" href="{{ url_for('insertar_inscripcion') }}">
+                                        Inscribirse
+                                    </a>
+                                {% else %}
+                                    <span class="badge bg-secondary">Sin cupos</span>
+                                {% endif %}
+                            </div>
+                        </div>
+                    </div>
+                {% else %}
+                    <div class="col-12">
+                        <div class="alert alert-info">No hay cursos registrados todavía.</div>
+                    </div>
+                {% endfor %}
+            </div>
+        </div>
+    </div>
+{% endblock %}

@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}Flask | Cursos Distribuidos{% endblock %}</title>
+    <link rel="shortcut icon" href="{{ url_for('static', filename='images/curso2.png') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/bootstrap.min.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+</head>
+<body>
+    <nav class="custom-navbar navbar navbar-expand-md navbar-dark bg-dark" aria-label="Cursos navigation bar">
+        <div class="container">
+            <a class="navbar-brand" href="{{ url_for('index') }}">Cursos<span>.</span></a>
+
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarsCursos" aria-controls="navbarsCursos" aria-expanded="false" aria-label="Toggle navigation">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+
+            <div class="collapse navbar-collapse" id="navbarsCursos">
+                <ul class="custom-navbar-nav navbar-nav ms-auto mb-2 mb-md-0">
+                    <li><a class="nav-link" href="{{ url_for('index') }}">Inicio</a></li>
+                    <li><a class="nav-link" href="{{ url_for('cursos') }}">Listado de Cursos</a></li>
+                    <li><a class="nav-link" href="{{ url_for('insertar_inscripcion') }}">Crear Inscripción</a></li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <div class="hero">
+        <div class="container">
+            <div class="row justify-content-between align-items-center">
+                <div class="col-lg-5">
+                    <div class="intro-excerpt">
+                        <h1>Cursos Electivos</h1>
+                        <p class="mb-4">Gestión de cursos e inscripciones mediante arquitectura distribuida con Flask, RabbitMQ y PostgreSQL.</p>
+                        <p>
+                            <a href="{{ url_for('cursos') }}" class="btn btn-secondary me-2">Ver cursos</a>
+                            <a href="{{ url_for('insertar_inscripcion') }}" class="btn btn-white-outline">Inscribirse</a>
+                        </p>
+                    </div>
+                </div>
+                <div class="col-lg-7">
+                    <div class="hero-img-wrap">
+                        <img src="{{ url_for('static', filename='images/curso.png') }}" alt="Cursos" class="img-fluid">
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <section id="content">
+        {% block content %}{% endblock %}
+    </section>
+
+    <footer class="footer-section">
+        <div class="container relative">
+            <div class="sofa-img">
+                <img src="{{ url_for('static', filename='images/curso2.png') }}" alt="Imagen" class="img-fluid">
+            </div>
+            <div class="row g-5 mb-5">
+                <div class="col-lg-4">
+                    <div class="mb-4 footer-logo-wrap"><a href="{{ url_for('index') }}" class="footer-logo">Cursos<span>.</span></a></div>
+                    <p class="mb-4">Práctica de sistemas distribuidos y transacciones con PostgreSQL y colas de mensajería.</p>
+                </div>
+                <div class="col-lg-8">
+                    <div class="row links-wrap">
+                        <div class="col-6 col-sm-6 col-md-4">
+                            <ul class="list-unstyled">
+                                <li><a href="{{ url_for('index') }}">Inicio</a></li>
+                                <li><a href="{{ url_for('cursos') }}">Cursos</a></li>
+                                <li><a href="{{ url_for('insertar_inscripcion') }}">Inscribirse</a></li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script src="{{ url_for('static', filename='js/bootstrap.bundle.min.js') }}"></script>
+    <script src="{{ url_for('static', filename='js/tiny-slider.js') }}"></script>
+    <script src="{{ url_for('static', filename='js/custom.js') }}"></script>
+</body>
+</html>
