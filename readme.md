@@ -1,5 +1,5 @@
 # Sistema Distribuido de Cursos Electivos
-![Demostración del sistema](https://tenor.com/nWS2hRdVVSg.gif)
+![Spongebob thinking](https://tenor.com/view/spongebob-spongebob-squarepants-think-thinking-hmm-gif-11570469479394618754.gif)
 
 <p align="center">
   <img src="https://img.shields.io/badge/Python-3.11+-blue?style=for-the-badge&logo=python&logoColor=white" alt="Python">
